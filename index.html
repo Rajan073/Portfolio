@@ -364,6 +364,21 @@ model-viewer {
     color: var(--accent);
 }
 
+/* INTERNSHIP PICKER POPUP */
+.intern-modal { position:fixed; inset:0; z-index:3000; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.85); padding:20px; }
+.intern-modal.open { display:flex; }
+.intern-box { position:relative; width:100%; max-width:760px; background:rgba(10,17,33,0.97); border:1px solid rgba(127,179,179,0.3); border-radius:20px; padding:38px; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+.intern-box h3 { font-size:24px; margin-bottom:6px; }
+.intern-box > p { font-size:13px; opacity:0.7; margin-bottom:24px; }
+.intern-close { position:absolute; top:16px; right:22px; font-size:26px; cursor:pointer; line-height:1; transition:transform 0.3s ease, color 0.25s ease; }
+.intern-close:hover { transform:rotate(90deg); color:var(--accent); }
+.intern-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+.intern-card { display:block; text-decoration:none; color:white; background:var(--glass); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:22px; transition:transform 0.3s ease, border-color 0.3s ease, background 0.3s ease; }
+.intern-card:hover { transform:translateY(-6px); border-color:var(--accent); background:rgba(127,179,179,0.12); }
+.intern-card small { color:var(--accent); font-size:10px; text-transform:uppercase; letter-spacing:1.5px; font-weight:600; }
+.intern-card h4 { font-size:17px; margin:6px 0 8px; }
+.intern-card span { font-size:12px; opacity:0.75; line-height:1.5; display:block; }
+
 @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; }
     .about-card { grid-template-columns: 1fr; }
@@ -397,8 +412,22 @@ model-viewer {
         <a href="#about" onclick="toggleMenu()">ABOUT ME</a>
         <a href="#aircraft" onclick="toggleMenu()">ARC KNIGHT 3D</a>
         <a href="projects.html" onclick="toggleMenu()">MY PROJECTS</a>
-        <a href="internships.html" onclick="toggleMenu()">INTERNSHIPS</a>
+        <a href="internships.html" onclick="toggleMenu(); openIntern(event)">INTERNSHIPS</a>
         <a href="changelog.html" onclick="toggleMenu()" style="font-size: 18px; color: var(--accent); opacity: 0.8;">CHANGELOG</a>
+    </div>
+
+    <!-- Internship picker popup -->
+    <div class="intern-modal" id="internModal">
+        <div class="intern-box">
+            <span class="intern-close" onclick="closeIntern()">&#x2715;</span>
+            <h3>Which internship?</h3>
+            <p>Pick one to see the details.</p>
+            <div class="intern-grid">
+                <a href="internships.html#kinematics" class="intern-card"><small>Jun – Aug 2026</small><h4>Kinematics &amp; Dynamics</h4><span>V-Rocker linkage design and link stress/strain study.</span></a>
+                <a href="internships.html#ornithopter" class="intern-card"><small>Aug – Nov 2026</small><h4>Ornithopter</h4><span>Capstone: prototypes 1–8, thrust test bed and wing study.</span></a>
+                <a href="internships.html#ongoing" class="intern-card"><small>Ongoing</small><h4>Other</h4><span>What I'm currently working on.</span></a>
+            </div>
+        </div>
     </div>
 
     <!-- Section 1 -->
@@ -415,7 +444,7 @@ model-viewer {
                 <a href="mailto:rajanjain073@gmail.com"><i class="fa-solid fa-envelope"></i></a>
             </div>
             <a href="projects.html" class="btn" id="mainProjectBtn">My Projects</a>
-            <a href="internships.html" class="btn" style="margin-top:12px;">Internship</a>
+            <a href="internships.html" class="btn" style="margin-top:12px;" onclick="openIntern(event)">Internship</a>
         </div>
         <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView()">
             <i class="fas fa-chevron-down"></i>
@@ -566,6 +595,11 @@ model-viewer {
             viewer.cameraOrbit = "290deg 75deg 2.1m";
             viewer.cameraTarget = "0.15m 0.1m 0m";
         }
+
+        function openIntern(e) { if (e) e.preventDefault(); document.getElementById('internModal').classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeIntern() { document.getElementById('internModal').classList.remove('open'); document.body.style.overflow = 'auto'; document.body.style.overflowX = 'hidden'; }
+        document.getElementById('internModal').addEventListener('click', e => { if (e.target.id === 'internModal') closeIntern(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeIntern(); });
 
         function toggleMenu() {
             const menu = document.getElementById('menu');
