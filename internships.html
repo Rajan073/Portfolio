@@ -54,6 +54,10 @@
     #lb { display:none; position:fixed; inset:0; z-index:99; background:rgba(5,10,20,.95); align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
     #lb.open { display:flex; }
     #lb img { max-width:94vw; max-height:90vh; border-radius:10px; background:#fff; }
+    section[id] { scroll-margin-top:20px; }
+    .pills { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+    .pills a { color:#fff; text-decoration:none; font-size:13px; font-weight:600; padding:8px 20px; border:1px solid var(--accent); border-radius:30px; transition:background .3s, color .3s; }
+    .pills a:hover { background:var(--accent); color:#0f172a; }
     .note { border-left:3px solid var(--accent); padding-left:14px; font-size:13px; opacity:.8; font-style:italic; }
 </style>
 </head>
@@ -80,12 +84,18 @@
         <div class="stat"><b>~1.6</b><small>safety factor, worst link</small></div>
     </div>
 
-    <section class="card">
-        <h2>Overview</h2>
-        <p>During the 60-day internship I designed the wing-drive linkage for a DelFly-class flapping-wing micro air vehicle: a four-bar crank-rocker with a rigid V-shaped output arm. The work had two parts: solving the linkage kinematics, then checking every link for stress and strain. The results became the design basis for the first physical prototype.</p>
-    </section>
+    <nav class="pills">
+        <a href="#kinematics">Kinematics &amp; Dynamics</a>
+        <a href="#ongoing">Other · Ongoing</a>
+        <a href="capstone.html">Capstone →</a>
+    </nav>
 
     <section class="card">
+        <h2>Overview</h2>
+        <p>During the 60-day internship I designed the wing-drive linkage for a DelFly-class flapping-wing micro air vehicle: a four-bar crank-rocker with a rigid V-shaped output arm. The work had two parts: solving the linkage kinematics, then checking every link for stress and strain. The results became the design basis for the first physical prototype, which is covered on the <a href="capstone.html" style="color:var(--accent)">Capstone page</a>.</p>
+    </section>
+
+    <section class="card" id="kinematics">
         <h2>1 · Kinematic Design</h2>
         <p>A Python solver finds the rocker arm length and pivot height that give a −50° downstroke, and rejects any geometry where the linkage fails to close during the cycle.</p>
         <div class="scroll"><table>
@@ -129,15 +139,9 @@
         <p class="note">First-order check only: pin-hole stress concentrations, inertial loads and fatigue were covered later by FEA and ANSYS rigid dynamics.</p>
     </section>
 
-    <section class="card">
-        <h2>3 · Continued as Capstone (Aug – Nov 2026)</h2>
-        <div class="timeline">
-            <div class="tl"><b>PROTOTYPES 1–5</b><p>Baseline validation, lighter structure, single-block gearbox, then gearbox elimination with direct gear-to-crank drive. FEA showed a 0.422 MPa peak stress in the coupler, and the base plate became up to 72.59% lighter.</p></div>
-            <div class="tl"><b>PROTOTYPE 6 · TEST BED</b><p>Durable PETG gear train, new 5 kg load-cell thrust stand, resin gears, vibration-damping mount and RPM sensing.</p></div>
-            <div class="tl"><b>WING STUDY A–P</b><p>Sixteen wing variants in Mylar film with carbon spars. Wing A, with a 1 mm carbon-fibre spar, performed very well.</p></div>
-            <div class="tl"><b>PROTOTYPE 7</b><p>0.35-module gears and a 0621 coreless motor, with a CAD mass of 8.59 g without wings. ANSYS gave a peak shaft force of 0.037 N.</p></div>
-            <div class="tl"><b>PROTOTYPE 8 · IN DESIGN</b><p>Tethered-flight model with thread guides. Thrust of about 40 g has been measured, which makes the tethered test feasible.</p></div>
-        </div>
+    <section class="card" id="ongoing">
+        <h2>Other · Ongoing</h2>
+        <p>Details coming soon.</p>
     </section>
 </div></div>
 <div id="lb"><img alt=""></div>
