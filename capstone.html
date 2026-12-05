@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capstone | Rajan Jain</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    :root { --accent:#7fb3b3; }
+    html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    body { background:#0f172a; color:#fff; line-height:1.6; overflow-x:hidden; }
+    body::before { content:''; position:fixed; inset:0; background:url("images/project_bg.jpg") center/cover no-repeat; z-index:-1; }
+    .overlay { background:rgba(10,17,33,0.88); min-height:100vh; }
+    .container { max-width:1100px; margin:0 auto; padding:50px 20px 70px; }
+    .back-btn { display:inline-block; color:#fff; text-decoration:none; margin-bottom:35px; opacity:.7; font-weight:600; transition:opacity .3s, transform .3s; }
+    .back-btn:hover { opacity:1; transform:translateX(-5px); }
+    .tagline { color:var(--accent); text-transform:uppercase; letter-spacing:3px; font-size:13px; font-weight:600; display:block; margin-bottom:8px; }
+    h1 { font-size:clamp(26px,4.5vw,40px); line-height:1.2; margin-bottom:25px; }
+    h2 { color:var(--accent); font-size:22px; margin-bottom:18px; text-transform:uppercase; letter-spacing:2px; }
+    p { opacity:.85; font-size:15px; margin-bottom:14px; }
+    .card { background:rgba(15,25,50,.6); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:32px; margin-bottom:28px; }
+    .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+    .meta div span { display:block; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:1.5px; font-weight:600; }
+    .meta div { font-size:14px; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px; margin-bottom:28px; }
+    .stat { background:rgba(255,255,255,.04); border:1px solid rgba(127,179,179,.2); border-radius:14px; padding:20px; text-align:center; }
+    .stat b { display:block; color:var(--accent); font-size:26px; }
+    .stat small { font-size:12px; opacity:.75; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0 16px; }
+    th { background:rgba(127,179,179,.18); color:var(--accent); text-align:left; padding:10px 12px; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+    td { padding:9px 12px; border-bottom:1px solid rgba(255,255,255,.08); vertical-align:top; }
+    .scroll { overflow-x:auto; }
+    ul { list-style:none; }
+    li { position:relative; padding-left:20px; margin-bottom:10px; font-size:14px; opacity:.85; }
+    li::before { content:"•"; color:var(--accent); position:absolute; left:0; font-weight:bold; }
+    .figs { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin:18px 0 6px; }
+    figure { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:12px; }
+    figure img { width:100%; border-radius:8px; cursor:zoom-in; display:block; background:#fff; }
+    figcaption { font-size:12px; opacity:.7; margin-top:8px; font-style:italic; }
+    .link { display:inline-block; margin-top:6px; color:var(--accent); text-decoration:none; font-weight:600; font-size:14px; }
+    .link:hover { text-decoration:underline; }
+    #lb { display:none; position:fixed; inset:0; z-index:99; background:rgba(5,10,20,.95); align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+    #lb.open { display:flex; }
+    #lb img { max-width:94vw; max-height:90vh; border-radius:10px; background:#fff; }
+</style>
+</head>
+<body>
+<div class="overlay"><div class="container">
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
+    <span class="tagline">B.Tech Capstone · VIT Bhopal University</span>
+    <h1>Design, Prototyping and Experimental Validation of a Flapping-Wing (Ornithopter) Drive Mechanism</h1>
+
+    <section class="card">
+        <div class="meta">
+            <div><span>Duration</span>June – November 2026</div>
+            <div><span>Lab</span>Low-Speed Aerodynamics Lab (LSAD), IIT Bombay</div>
+            <div><span>Guides</span>Dr. Ankush Tharkar (internal) · Mr. Hamza Ramzan Zafar (external)</div>
+            <div><span>Faculty-in-charge</span>Dr. Dhwanil Shukla</div>
+        </div>
+    </section>
+
+    <div class="stats">
+        <div class="stat"><b>8</b><small>prototype iterations</small></div>
+        <div class="stat"><b>8.59 g</b><small>Prototype 7 CAD mass, no wings</small></div>
+        <div class="stat"><b>35.94 : 1</b><small>gearbox ratio</small></div>
+        <div class="stat"><b>28.1 g</b><small>thrust at 30,000 RPM (four wings)</small></div>
+    </div>
+
+    <section class="card">
+        <h2>Overview</h2>
+        <p>The capstone turned the V-Rocker kinematic design into a working mechanism that drives a pair of wings through a controlled flapping cycle, while reducing mass, friction, size and the risk of mechanical failure. Seven prototypes were built and tested, an eighth tethered-flight model is in CAD, and a thrust test stand, RPM sensing and a 16-wing study support the work.</p>
+        <a class="link" href="internships.html#kinematics">The kinematics and stress/strain study behind it is on the Internship page →</a>
+    </section>
+
+    <section class="card">
+        <h2>Prototype Progression</h2>
+        <div class="scroll"><table>
+            <tr><th>Prototype</th><th>Key change</th><th>Main finding</th></tr>
+            <tr><td>1</td><td>Baseline build, 0.5 module gears</td><td>Calculated link lengths and gear ratio confirmed, with no binding</td></tr>
+            <tr><td>2</td><td>Lighter, load-cell mountable, paper wings</td><td>0.2568 N (≈26.17 g) thrust on a ≈30 g model at 22.75 Hz</td></tr>
+            <tr><td>3</td><td>Enclosed single-block gearbox</td><td>Final 50-tooth gear slipped on its rod at high RPM</td></tr>
+            <tr><td>4</td><td>Generalised gearbox, lighter base plate</td><td>Base plate up to 72.59% lighter. Coupler FEA peak stress 0.422 MPa</td></tr>
+            <tr><td>5</td><td>Gearbox eliminated, direct gear-to-crank drive</td><td>Compound gear fractured. Fixed with a hub-reinforced gear and fixed retainer</td></tr>
+            <tr><td>6</td><td>Durable PETG build, X-braced coupler</td><td>36:1 retained (8 / 48–10 / 60 teeth). Model was 12 g without motor but too large</td></tr>
+            <tr><td>7</td><td>0.35 module gears, 0621 coreless motor</td><td>8.59 g CAD mass. ANSYS peak shaft force 0.03744 N at 20,000 RPM</td></tr>
+            <tr><td>8</td><td>Tethered-flight model with thread guides</td><td>CAD complete. Test flight still to do</td></tr>
+        </table></div>
+        <div class="figs">
+            <figure><img src="images/capstone/power-vs-pwm.png" alt="Prototype 1 power vs PWM"><figcaption>Prototype 1 power (W) vs PWM, experimental data with order-2 polynomial fit</figcaption></figure>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Thrust Test Bed</h2>
+        <p>A 5 kg load-cell stand measures thrust, with RPM from a slot sensor and PWM steps averaged over 15–20 seconds. Test bed V7 adds S681 bearings, resin gears and a vibration-damping mount.</p>
+        <div class="scroll"><table>
+            <tr><th>PWM</th><th>RPM</th><th>Thrust (g)</th></tr>
+            <tr><td>1065</td><td>5,000</td><td>0</td></tr>
+            <tr><td>1125</td><td>10,000</td><td>3.88</td></tr>
+            <tr><td>1190</td><td>15,000</td><td>8.5</td></tr>
+            <tr><td>1265</td><td>20,000</td><td>15.6</td></tr>
+            <tr><td>1325</td><td>25,000</td><td>20.2</td></tr>
+            <tr><td>1400</td><td>30,000</td><td>28.1</td></tr>
+        </table></div>
+        <p>Thrust grows roughly 7× when RPM triples, close to the square-law trend expected for aerodynamic force. No net thrust appears at 5,000 RPM, so the wings need a minimum flapping frequency first.</p>
+    </section>
+
+    <section class="card">
+        <h2>Wing Study (A – P)</h2>
+        <p>A modular stencil gave near-identical outlines for wings cut from Mylar film and stiffened with carbon-fibre spars. All were tested on test bed V7 on 7 October 2026.</p>
+        <ul>
+            <li>Wings A, C, G, H and I gave the highest thrust, about 13 g at PWM 1350. Wing A, with a 1 mm carbon-fibre spar, performed very well.</li>
+            <li>Wings D, E and N gave noticeably lower thrust, and Wing M without a spar did worse than the spar version.</li>
+        </ul>
+        <div class="figs">
+            <figure><img src="images/capstone/wing-thrust-comparison.png" alt="Thrust vs RPM for wings A to P"><figcaption>Steady-state thrust vs RPM across all tested wings (A–P)</figcaption></figure>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Next Steps</h2>
+        <ul>
+            <li>Test-fly Prototype 8 on its thread guides, and fly the smaller version if possible.</li>
+            <li>Record thrust and RPM for each wing A–P, and fly Prototype 7 with Wing A once the mass with wings is verified.</li>
+            <li>Finish flight-controller RPM telemetry and check start-up and impact loads on thin printed features.</li>
+        </ul>
+    </section>
+</div></div>
+<div id="lb"><img alt=""></div>
+<script>
+    const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+    document.querySelectorAll('figure img').forEach(i => i.addEventListener('click', () => { lbImg.src = i.src; lb.classList.add('open'); }));
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
