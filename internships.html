@@ -1,1 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship | Rajan Jain</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    :root { --accent:#7fb3b3; }
+    html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    body { background:#0f172a; color:#fff; line-height:1.6; overflow-x:hidden; }
+    body::before { content:''; position:fixed; inset:0; background:url("images/project_bg.jpg") center/cover no-repeat; z-index:-1; }
+    .overlay { background:rgba(10,17,33,0.88); min-height:100vh; }
+    .container { max-width:1100px; margin:0 auto; padding:50px 20px 70px; }
 
+    .back-btn { display:inline-block; color:#fff; text-decoration:none; margin-bottom:35px; opacity:.7; font-weight:600; transition:opacity .3s, transform .3s; }
+    .back-btn:hover { opacity:1; transform:translateX(-5px); }
+
+    .tagline { color:var(--accent); text-transform:uppercase; letter-spacing:3px; font-size:13px; font-weight:600; display:block; margin-bottom:8px; }
+    h1 { font-size:clamp(28px,5vw,44px); line-height:1.2; margin-bottom:25px; }
+    h2 { color:var(--accent); font-size:22px; margin-bottom:18px; text-transform:uppercase; letter-spacing:2px; }
+    p { opacity:.85; font-size:15px; margin-bottom:14px; }
+
+    .card { background:rgba(15,25,50,.6); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:32px; margin-bottom:28px; }
+    .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+    .meta div span { display:block; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:1.5px; font-weight:600; }
+    .meta div { font-size:14px; }
+
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px; margin-bottom:28px; }
+    .stat { background:rgba(255,255,255,.04); border:1px solid rgba(127,179,179,.2); border-radius:14px; padding:20px; text-align:center; }
+    .stat b { display:block; color:var(--accent); font-size:26px; }
+    .stat small { font-size:12px; opacity:.75; }
+
+    table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0 16px; }
+    th { background:rgba(127,179,179,.18); color:var(--accent); text-align:left; padding:10px 12px; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+    td { padding:9px 12px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .scroll { overflow-x:auto; }
+
+    ul { list-style:none; }
+    li { position:relative; padding-left:20px; margin-bottom:10px; font-size:14px; opacity:.85; }
+    li::before { content:"•"; color:var(--accent); position:absolute; left:0; font-weight:bold; }
+
+    .timeline { border-left:2px solid rgba(127,179,179,.35); margin-left:6px; padding-left:22px; }
+    .tl { position:relative; margin-bottom:20px; }
+    .tl::before { content:''; position:absolute; left:-29px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--accent); }
+    .tl b { color:var(--accent); font-size:13px; }
+    .tl p { margin:2px 0 0; font-size:14px; }
+    .figs { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin:18px 0 6px; }
+    figure { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:12px; }
+    figure img { width:100%; border-radius:8px; cursor:zoom-in; display:block; background:#fff; }
+    figure.dark img { background:#0d1117; }
+    figcaption { font-size:12px; opacity:.7; margin-top:8px; font-style:italic; }
+    #lb { display:none; position:fixed; inset:0; z-index:99; background:rgba(5,10,20,.95); align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+    #lb.open { display:flex; }
+    #lb img { max-width:94vw; max-height:90vh; border-radius:10px; background:#fff; }
+    .note { border-left:3px solid var(--accent); padding-left:14px; font-size:13px; opacity:.8; font-style:italic; }
+</style>
+</head>
+<body>
+<div class="overlay"><div class="container">
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
+    <span class="tagline">Research Internship · Low-Speed Aerodynamics Lab, IIT Bombay</span>
+    <h1>Flapping-Wing (Ornithopter) Drive Mechanism</h1>
+
+    <section class="card">
+        <div class="meta">
+            <div><span>Duration</span>June – August 2026 (60 days)</div>
+            <div><span>Host</span>Low-Speed Aerodynamics Lab (LSAD), IIT Bombay</div>
+            <div><span>Mentors</span>Mr. Hamza Ramzan Zafar · Dr. Dhwanil Shukla</div>
+            <div><span>Focus</span>V-Rocker kinematics &amp; link stress/strain</div>
+        </div>
+    </section>
+
+    <div class="stats">
+        <div class="stat"><b>50.9°</b><small>total wing-arm sweep</small></div>
+        <div class="stat"><b>35.94 : 1</b><small>gearbox ratio</small></div>
+        <div class="stat"><b>19.94 Hz</b><small>flapping frequency</small></div>
+        <div class="stat"><b>~1.6</b><small>safety factor, worst link</small></div>
+    </div>
+
+    <section class="card">
+        <h2>Overview</h2>
+        <p>During the 60-day internship I designed the wing-drive linkage for a DelFly-class flapping-wing micro air vehicle: a four-bar crank-rocker with a rigid V-shaped output arm. The work had two parts: solving the linkage kinematics, then checking every link for stress and strain. The results became the design basis for the first physical prototype.</p>
+    </section>
+
+    <section class="card">
+        <h2>1 · Kinematic Design</h2>
+        <p>A Python solver finds the rocker arm length and pivot height that give a −50° downstroke, and rejects any geometry where the linkage fails to close during the cycle.</p>
+        <div class="scroll"><table>
+            <tr><th>Parameter</th><th>Value</th></tr>
+            <tr><td>Half centre distance (input)</td><td>12.50 mm</td></tr>
+            <tr><td>Crank length (input)</td><td>10.00 mm</td></tr>
+            <tr><td>Rocker arm length (solved)</td><td>23.848 mm</td></tr>
+            <tr><td>Rocker pivot height (solved)</td><td>43.228 mm</td></tr>
+            <tr><td>Coupler length (solved)</td><td>35.112 mm</td></tr>
+            <tr><td>V-rocker arm / bend angle (input)</td><td>119.4 mm / 165°</td></tr>
+        </table></div>
+        <div class="figs">
+            <figure class="dark"><img src="images/internship/linkage-geometry.png" alt="Solved V-rocker linkage geometry"><figcaption>Fig. 1 · Solved V-rocker four-bar linkage geometry</figcaption></figure>
+            <figure><img src="images/internship/transmission-ratio-angle.png" alt="Transmission ratio and angle vs crank angle"><figcaption>Fig. 2 · Transmission ratio (top) and transmission angle γ (bottom) vs crank angle, with 90° ideal and 40° minimum</figcaption></figure>
+            <figure><img src="images/internship/transmission-metrics.png" alt="sin gamma, TR x gamma and slope vs crank angle"><figcaption>Fig. 3 · sin γ, the combined TR × γ metric and its slope vs crank angle</figcaption></figure>
+        </div>
+        <ul>
+            <li>Crank spans 182.55° for the downstroke and 177.45° for the upstroke, a 5.09° asymmetry expected for this linkage class.</li>
+            <li>Transmission ratio falls to zero at both stroke extremes, and the transmission angle stays above the recommended 40° minimum, so the linkage never binds.</li>
+            <li>Total reduction is 128.86:1 down and 125.26:1 up (motor 43,000 RPM, crank 1196 RPM). The drivetrain torque is therefore sized on the harder stroke.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>2 · Stress &amp; Strain Study</h2>
+        <p>Each link was modelled as a rectangular beam under combined bending and axial load (PLA, E = 3500 MPa, yield 45 MPa). The force chain was closed by static equilibrium, from spar tip torques (±50 mN·m) through coupler, crank and shaft to the motor.</p>
+        <div class="scroll"><table>
+            <tr><th>Link</th><th>Section</th><th>Peak stress</th><th>Peak strain</th></tr>
+            <tr><td>Crank</td><td>3.0 × 1.8 mm</td><td>28.40 MPa</td><td>0.00811</td></tr>
+            <tr><td>Coupler</td><td>3.0 × 1.2 mm</td><td>1.71 MPa</td><td>0.00049</td></tr>
+            <tr><td>Rocker arms</td><td>3.0 × 2.0 mm</td><td>25.75 – 25.90 MPa</td><td>~0.0074</td></tr>
+            <tr><td>V-rocker spars</td><td>3.0 × 2.0 mm</td><td>25.00 MPa</td><td>0.00714</td></tr>
+        </table></div>
+        <ul>
+            <li>At the worst-transmission pose the coupler force is 4.47 N, crank torque 28.6 mN·m and motor torque about 1.87 mN·m.</li>
+            <li>A 720-position sweep found no singular pose. The crank is the critical member at 105°, and every link stays below yield.</li>
+        </ul>
+        <div class="figs">
+            <figure class="dark"><img src="images/internship/stress-map.png" alt="Link stress map at worst transmission-angle pose"><figcaption>Fig. 4 · Link stress map at the worst transmission-angle pose (crank 106.13°, γ = 69.86°) against the 45 MPa PLA yield</figcaption></figure>
+        </div>
+        <p class="note">First-order check only: pin-hole stress concentrations, inertial loads and fatigue were covered later by FEA and ANSYS rigid dynamics.</p>
+    </section>
+
+    <section class="card">
+        <h2>3 · Continued as Capstone (Aug – Nov 2026)</h2>
+        <div class="timeline">
+            <div class="tl"><b>PROTOTYPES 1–5</b><p>Baseline validation, lighter structure, single-block gearbox, then gearbox elimination with direct gear-to-crank drive. FEA showed a 0.422 MPa peak stress in the coupler, and the base plate became up to 72.59% lighter.</p></div>
+            <div class="tl"><b>PROTOTYPE 6 · TEST BED</b><p>Durable PETG gear train, new 5 kg load-cell thrust stand, resin gears, vibration-damping mount and RPM sensing.</p></div>
+            <div class="tl"><b>WING STUDY A–P</b><p>Sixteen wing variants in Mylar film with carbon spars. Wing A, with a 1 mm carbon-fibre spar, performed very well.</p></div>
+            <div class="tl"><b>PROTOTYPE 7</b><p>0.35-module gears and a 0621 coreless motor, with a CAD mass of 8.59 g without wings. ANSYS gave a peak shaft force of 0.037 N.</p></div>
+            <div class="tl"><b>PROTOTYPE 8 · IN DESIGN</b><p>Tethered-flight model with thread guides. Thrust of about 40 g has been measured, which makes the tethered test feasible.</p></div>
+        </div>
+    </section>
+</div></div>
+<div id="lb"><img alt=""></div>
+<script>
+    const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+    document.querySelectorAll('figure img').forEach(i => i.addEventListener('click', () => { lbImg.src = i.src; lb.classList.add('open'); }));
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
