@@ -40,6 +40,15 @@
     figcaption { font-size:12px; opacity:.7; margin-top:8px; font-style:italic; }
     .link { display:inline-block; margin-top:6px; color:var(--accent); text-decoration:none; font-weight:600; font-size:14px; }
     .link:hover { text-decoration:underline; }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 18px; }
+    .pills button { background:transparent; color:#fff; border:1px solid var(--accent); border-radius:30px; padding:7px 18px; font-size:12px; font-weight:600; cursor:pointer; transition:background .3s, color .3s; }
+    .pills button:hover, .pills button.on { background:var(--accent); color:#0f172a; }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+    .gallery figure img { height:170px; object-fit:cover; }
+    .gallery figure[hidden] { display:none; }
+    #lb figcaption { position:absolute; bottom:18px; left:0; right:0; text-align:center; font-size:13px; opacity:.85; padding:0 70px; }
+    .lbb { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; font-size:22px; cursor:pointer; }
+    #lbp { left:16px; } #lbn { right:16px; }
     #lb { display:none; position:fixed; inset:0; z-index:99; background:rgba(5,10,20,.95); align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
     #lb.open { display:flex; }
     #lb img { max-width:94vw; max-height:90vh; border-radius:10px; background:#fff; }
@@ -119,6 +128,86 @@
         </div>
     </section>
 
+    <section class="card" id="gallery">
+        <h2>Photo &amp; CAD Gallery</h2>
+        <p>Pick a prototype to filter. Click any image to enlarge it, then use the arrow keys or buttons to move between them.</p>
+        <div class="pills">
+            <button class="on" data-f="all">All</button>
+            <button data-f="p1">Prototype 1</button>
+            <button data-f="p2">Prototype 2</button>
+            <button data-f="p3">Prototype 3</button>
+            <button data-f="p4">Prototype 4</button>
+            <button data-f="p5">Prototype 5</button>
+            <button data-f="p6">Prototype 6</button>
+            <button data-f="bed">Test bed</button>
+            <button data-f="wings">Wings</button>
+            <button data-f="p7">Prototype 7</button>
+            <button data-f="p8">Prototype 8</button>
+        </div>
+        <div class="gallery">
+            <figure data-g="p1"><img src="images/capstone/gallery/p1-01.jpg" alt="Prototype 1 orthographic drawing and isometric view (SolidWorks)" loading="lazy"><figcaption>Prototype 1 · Prototype 1 orthographic drawing and isometric view (SolidWorks)</figcaption></figure>
+            <figure data-g="p1"><img src="images/capstone/gallery/p1-02.jpg" alt="Assembled gear pair and crank linkage, bench-mounted" loading="lazy"><figcaption>Prototype 1 · Assembled gear pair and crank linkage, bench-mounted</figcaption></figure>
+            <figure data-g="p1"><img src="images/capstone/gallery/p1-03.jpg" alt="Side view of the gearbox housing with motor installed" loading="lazy"><figcaption>Prototype 1 · Side view of the gearbox housing with motor installed</figcaption></figure>
+            <figure data-g="p2"><img src="images/capstone/gallery/p2-01.jpg" alt="Prototype 2 CAD assembly and gearbox sub-assembly" loading="lazy"><figcaption>Prototype 2 · Prototype 2 CAD assembly and gearbox sub-assembly</figcaption></figure>
+            <figure data-g="p2"><img src="images/capstone/gallery/p2-02.jpg" alt="Motor and drive gear sub-assembly, wired for bench testing" loading="lazy"><figcaption>Prototype 2 · Motor and drive gear sub-assembly, wired for bench testing</figcaption></figure>
+            <figure data-g="p2"><img src="images/capstone/gallery/p2-03.jpg" alt="Side view with placeholder paper wing" loading="lazy"><figcaption>Prototype 2 · Side view with placeholder paper wing</figcaption></figure>
+            <figure data-g="p2"><img src="images/capstone/gallery/p2-04.jpg" alt="Prototype 2 beside Prototype 1, showing the reduction in scale and mass" loading="lazy"><figcaption>Prototype 2 · Prototype 2 beside Prototype 1, showing the reduction in scale and mass</figcaption></figure>
+            <figure data-g="p2"><img src="images/capstone/gallery/p2-05.jpg" alt="Prototype 1 gearbox (larger) vs Prototype 2 gearbox (smaller)" loading="lazy"><figcaption>Prototype 2 · Prototype 1 gearbox (larger) vs Prototype 2 gearbox (smaller)</figcaption></figure>
+            <figure data-g="p3"><img src="images/capstone/gallery/p3-01.jpg" alt="Full assembly CAD with elongated wing arms and redesigned gearbox" loading="lazy"><figcaption>Prototype 3 · Full assembly CAD with elongated wing arms and redesigned gearbox</figcaption></figure>
+            <figure data-g="p3"><img src="images/capstone/gallery/p3-02.jpg" alt="Single-block gearbox housing, CAD" loading="lazy"><figcaption>Prototype 3 · Single-block gearbox housing, CAD</figcaption></figure>
+            <figure data-g="p3"><img src="images/capstone/gallery/p3-03.jpg" alt="Crank linkage and compound gear train before motor installation" loading="lazy"><figcaption>Prototype 3 · Crank linkage and compound gear train before motor installation</figcaption></figure>
+            <figure data-g="p3"><img src="images/capstone/gallery/p3-04.jpg" alt="Gear train with the brushless outrunner motor installed" loading="lazy"><figcaption>Prototype 3 · Gear train with the brushless outrunner motor installed</figcaption></figure>
+            <figure data-g="p3"><img src="images/capstone/gallery/p3-05.jpg" alt="Full paper wings installed, under power" loading="lazy"><figcaption>Prototype 3 · Full paper wings installed, under power</figcaption></figure>
+            <figure data-g="p3"><img src="images/capstone/gallery/p3-06.jpg" alt="Mounted on the test stand for load-cell measurement" loading="lazy"><figcaption>Prototype 3 · Mounted on the test stand for load-cell measurement</figcaption></figure>
+            <figure data-g="p4"><img src="images/capstone/gallery/p4-01.jpg" alt="Gearbox Revision 5 CAD with hexagonal weight-relief cut-out" loading="lazy"><figcaption>Prototype 4 · Gearbox Revision 5 CAD with hexagonal weight-relief cut-out</figcaption></figure>
+            <figure data-g="p4"><img src="images/capstone/gallery/p4-02.jpg" alt="Weight-optimised coupler link" loading="lazy"><figcaption>Prototype 4 · Weight-optimised coupler link</figcaption></figure>
+            <figure data-g="p4"><img src="images/capstone/gallery/p4-03.jpg" alt="Weight-optimised base plate" loading="lazy"><figcaption>Prototype 4 · Weight-optimised base plate</figcaption></figure>
+            <figure data-g="p4"><img src="images/capstone/gallery/p4-04.jpg" alt="FEA resultant displacement, coupler link" loading="lazy"><figcaption>Prototype 4 · FEA resultant displacement, coupler link</figcaption></figure>
+            <figure data-g="p4"><img src="images/capstone/gallery/p4-05.jpg" alt="FEA von Mises stress, coupler link" loading="lazy"><figcaption>Prototype 4 · FEA von Mises stress, coupler link</figcaption></figure>
+            <figure data-g="p4"><img src="images/capstone/gallery/p4-06.jpg" alt="Fully assembled with paper wings on the test bench" loading="lazy"><figcaption>Prototype 4 · Fully assembled with paper wings on the test bench</figcaption></figure>
+            <figure data-g="p5"><img src="images/capstone/gallery/p5-01.jpg" alt="Gear-train CAD: compound gear meshing directly with the crank assembly" loading="lazy"><figcaption>Prototype 5 · Gear-train CAD: compound gear meshing directly with the crank assembly</figcaption></figure>
+            <figure data-g="p5"><img src="images/capstone/gallery/p5-02.jpg" alt="Front view with the wing-crank linkage above the gear train" loading="lazy"><figcaption>Prototype 5 · Front view with the wing-crank linkage above the gear train</figcaption></figure>
+            <figure data-g="p5"><img src="images/capstone/gallery/p5-03.jpg" alt="Full assembly, marked point shows the approximate CG" loading="lazy"><figcaption>Prototype 5 · Full assembly, marked point shows the approximate CG</figcaption></figure>
+            <figure data-g="p5"><img src="images/capstone/gallery/p5-04.jpg" alt="Mounted on the 5 kg load cell, first proper thrust test bed" loading="lazy"><figcaption>Prototype 5 · Mounted on the 5 kg load cell, first proper thrust test bed</figcaption></figure>
+            <figure data-g="p5"><img src="images/capstone/gallery/p5-05.jpg" alt="Shock-load failure of the compound gear" loading="lazy"><figcaption>Prototype 5 · Shock-load failure of the compound gear</figcaption></figure>
+            <figure data-g="p5"><img src="images/capstone/gallery/p5-06.jpg" alt="Centre-distance error shredding the pinion teeth" loading="lazy"><figcaption>Prototype 5 · Centre-distance error shredding the pinion teeth</figcaption></figure>
+            <figure data-g="p5"><img src="images/capstone/gallery/p5-07.jpg" alt="Original compound gear with no hub reinforcement" loading="lazy"><figcaption>Prototype 5 · Original compound gear with no hub reinforcement</figcaption></figure>
+            <figure data-g="p5"><img src="images/capstone/gallery/p5-08.jpg" alt="Revised compound gear with reinforced hub" loading="lazy"><figcaption>Prototype 5 · Revised compound gear with reinforced hub</figcaption></figure>
+            <figure data-g="p5"><img src="images/capstone/gallery/p5-09.jpg" alt="Revised gear train with hub-reinforced gear and fixed retainer" loading="lazy"><figcaption>Prototype 5 · Revised gear train with hub-reinforced gear and fixed retainer</figcaption></figure>
+            <figure data-g="p6"><img src="images/capstone/gallery/p6-01.jpg" alt="Modified gear train (compound gear in orange)" loading="lazy"><figcaption>Prototype 6 · Modified gear train (compound gear in orange)</figcaption></figure>
+            <figure data-g="p6"><img src="images/capstone/gallery/p6-02.jpg" alt="Assembled Prototype 6 in PETG" loading="lazy"><figcaption>Prototype 6 · Assembled Prototype 6 in PETG</figcaption></figure>
+            <figure data-g="p6"><img src="images/capstone/gallery/p6-03.jpg" alt="0.35 module CAD assembly" loading="lazy"><figcaption>Prototype 6 · 0.35 module CAD assembly</figcaption></figure>
+            <figure data-g="p6"><img src="images/capstone/gallery/p6-04.jpg" alt="Size comparison: 0.35 module (left) vs 0.5 module (right)" loading="lazy"><figcaption>Prototype 6 · Size comparison: 0.35 module (left) vs 0.5 module (right)</figcaption></figure>
+            <figure data-g="bed"><img src="images/capstone/gallery/bed-01.jpg" alt="Ornithopter on the 5 kg load cell, new thrust test stand" loading="lazy"><figcaption>Test bed · Ornithopter on the 5 kg load cell, new thrust test stand</figcaption></figure>
+            <figure data-g="bed"><img src="images/capstone/gallery/bed-02.jpg" alt="Extruded support boss around the shaft, CAD" loading="lazy"><figcaption>Test bed · Extruded support boss around the shaft, CAD</figcaption></figure>
+            <figure data-g="bed"><img src="images/capstone/gallery/bed-03.jpg" alt="Resin-printed gears on the modified test bed" loading="lazy"><figcaption>Test bed · Resin-printed gears on the modified test bed</figcaption></figure>
+            <figure data-g="bed"><img src="images/capstone/gallery/bed-04.jpg" alt="Isometric CAD of the ornithopter on the load cell" loading="lazy"><figcaption>Test bed · Isometric CAD of the ornithopter on the load cell</figcaption></figure>
+            <figure data-g="bed"><img src="images/capstone/gallery/bed-05.jpg" alt="RPM sensing: slot sensor aimed at a reflective strip on the motor shaft" loading="lazy"><figcaption>Test bed · RPM sensing: slot sensor aimed at a reflective strip on the motor shaft</figcaption></figure>
+            <figure data-g="bed"><img src="images/capstone/gallery/bed-06.jpg" alt="Test bed V7 assembled" loading="lazy"><figcaption>Test bed · Test bed V7 assembled</figcaption></figure>
+            <figure data-g="bed"><img src="images/capstone/gallery/bed-07.jpg" alt="Test bed V7 with resin gears, coreless motor and carbon-fibre spars" loading="lazy"><figcaption>Test bed · Test bed V7 with resin gears, coreless motor and carbon-fibre spars</figcaption></figure>
+            <figure data-g="wings"><img src="images/capstone/gallery/wings-01.jpg" alt="Wing stencil sheet showing variants A to P" loading="lazy"><figcaption>Wings · Wing stencil sheet showing variants A to P</figcaption></figure>
+            <figure data-g="wings"><img src="images/capstone/gallery/wings-02.jpg" alt="Wing B: film with carbon-fibre spars, diagonal spar" loading="lazy"><figcaption>Wings · Wing B: film with carbon-fibre spars, diagonal spar</figcaption></figure>
+            <figure data-g="wings"><img src="images/capstone/gallery/wings-03.jpg" alt="Wing C mounted for test" loading="lazy"><figcaption>Wings · Wing C mounted for test</figcaption></figure>
+            <figure data-g="wings"><img src="images/capstone/gallery/wings-04.jpg" alt="Wing G mounted for test" loading="lazy"><figcaption>Wings · Wing G mounted for test</figcaption></figure>
+            <figure data-g="wings"><img src="images/capstone/gallery/wings-05.jpg" alt="Wing I mounted for test" loading="lazy"><figcaption>Wings · Wing I mounted for test</figcaption></figure>
+            <figure data-g="wings"><img src="images/capstone/gallery/wings-06.jpg" alt="Wing J mounted for test" loading="lazy"><figcaption>Wings · Wing J mounted for test</figcaption></figure>
+            <figure data-g="wings"><img src="images/capstone/gallery/wings-07.jpg" alt="Thrust vs RPM for each individually tested wing (A–P)" loading="lazy"><figcaption>Wings · Thrust vs RPM for each individually tested wing (A–P)</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-01.jpg" alt="Isometric CAD (0.35 module)" loading="lazy"><figcaption>Prototype 7 · Isometric CAD (0.35 module)</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-02.jpg" alt="Rear isometric CAD" loading="lazy"><figcaption>Prototype 7 · Rear isometric CAD</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-03.jpg" alt="SolidWorks mass properties: 8.59 g" loading="lazy"><figcaption>Prototype 7 · SolidWorks mass properties: 8.59 g</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-04.jpg" alt="Gear-train CAD with the thickened walls highlighted" loading="lazy"><figcaption>Prototype 7 · Gear-train CAD with the thickened walls highlighted</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-05.jpg" alt="Failed part (a)" loading="lazy"><figcaption>Prototype 7 · Failed part (a)</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-06.jpg" alt="Failed part (b)" loading="lazy"><figcaption>Prototype 7 · Failed part (b)</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-07.jpg" alt="ANSYS rigid-dynamics model" loading="lazy"><figcaption>Prototype 7 · ANSYS rigid-dynamics model</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-08.jpg" alt="Force on the shaft mounted in the crank gear" loading="lazy"><figcaption>Prototype 7 · Force on the shaft mounted in the crank gear</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-09.jpg" alt="Final Prototype 7, CAD view" loading="lazy"><figcaption>Prototype 7 · Final Prototype 7, CAD view</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-10.jpg" alt="Prototype 7 compared in size with an earbud" loading="lazy"><figcaption>Prototype 7 · Prototype 7 compared in size with an earbud</figcaption></figure>
+            <figure data-g="p7"><img src="images/capstone/gallery/p7-11.jpg" alt="Prototype 7 fully assembled" loading="lazy"><figcaption>Prototype 7 · Prototype 7 fully assembled</figcaption></figure>
+            <figure data-g="p8"><img src="images/capstone/gallery/p8-01.jpg" alt="Tethered-flight model, CAD front view" loading="lazy"><figcaption>Prototype 8 · Tethered-flight model, CAD front view</figcaption></figure>
+            <figure data-g="p8"><img src="images/capstone/gallery/p8-02.jpg" alt="Tethered-flight model, CAD isometric view" loading="lazy"><figcaption>Prototype 8 · Tethered-flight model, CAD isometric view</figcaption></figure>
+        </div>
+    </section>
+
     <section class="card">
         <h2>Next Steps</h2>
         <ul>
@@ -128,12 +217,25 @@
         </ul>
     </section>
 </div></div>
-<div id="lb"><img alt=""></div>
+<div id="lb"><button class="lbb" id="lbp">‹</button><img alt=""><button class="lbb" id="lbn">›</button><figcaption></figcaption></div>
 <script>
-    const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
-    document.querySelectorAll('figure img').forEach(i => i.addEventListener('click', () => { lbImg.src = i.src; lb.classList.add('open'); }));
-    lb.addEventListener('click', () => lb.classList.remove('open'));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+    const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+    let list = [], idx = 0;
+    function show(i) { idx = (i + list.length) % list.length; const f = list[idx]; lbImg.src = f.querySelector('img').src; lbCap.textContent = f.querySelector('figcaption').textContent; }
+    document.querySelectorAll('figure img').forEach(img => img.addEventListener('click', () => {
+        const fig = img.closest('figure');
+        list = [...fig.parentElement.querySelectorAll('figure')].filter(f => !f.hidden);
+        show(list.indexOf(fig)); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    }));
+    const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+    lb.addEventListener('click', e => { if (e.target === lb || e.target === lbImg) close(); });
+    document.getElementById('lbp').addEventListener('click', e => { e.stopPropagation(); show(idx - 1); });
+    document.getElementById('lbn').addEventListener('click', e => { e.stopPropagation(); show(idx + 1); });
+    document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+    document.querySelectorAll('.pills button').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.pills button').forEach(b => b.classList.remove('on')); btn.classList.add('on');
+        document.querySelectorAll('.gallery figure').forEach(f => f.hidden = btn.dataset.f !== 'all' && f.dataset.g !== btn.dataset.f);
+    }));
 </script>
 </body>
 </html>
